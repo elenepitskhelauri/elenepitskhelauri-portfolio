@@ -14,3 +14,6 @@ Thumbs.db
 counter.json
 
 config.js
+
+# Keep private CVs out of the public portfolio
+/my_cv.pdf

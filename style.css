@@ -91,20 +91,7 @@ nav ul li a:hover {
   transform: translateY(-1px);
 }
 
-.cv-btn {
-  background: var(--green);
-  color: white;
-  padding: 8px 18px;
-  border-radius: 25px;
-  text-decoration: none;
-  transition: 0.3s ease;
-  font-weight: 500;
-}
 
-.cv-btn:hover {
-  background: var(--green-dark);
-  transform: translateY(-2px);
-}
 
 /* =========================================
    🌿 HEADER (Hero)
@@ -760,20 +747,6 @@ h1 span {
     font-weight: 600;
 }
 
-/* CV button aligned RIGHT */
-.cv-btn {
-    display: inline-block;
-    margin-top: 25px;
-    margin-left: auto;
-    background: #270e00; /* brown */
-    color: white;
-    padding: 12px 28px;
-    border-radius: 35px;
-    font-size: 20px;
-    font-weight: 700;
-    text-decoration: none;
-    float: right;
-}
 .experience-entry {
     margin-bottom: 25px;
 }
@@ -1506,7 +1479,7 @@ mark.search-mark {
     padding: 6px 10px;
   }
 
-  /* Name + CV area */
+  /* Name area */
   .white-box {
     display: flex;
     flex-direction: column;
@@ -1521,12 +1494,6 @@ mark.search-mark {
     line-height: 1.1;
   }
 
-  .cv-btn {
-    float: none;
-    margin: 0;
-    padding: 11px 22px;
-    font-size: 17px;
-  }
 
   /* Search bar */
   .search-container {
@@ -1749,14 +1716,6 @@ mark.search-mark {
     line-height: 1.2;
   }
 
-  .cv-btn {
-    float: none;
-    margin: 10px auto 0;
-    display: block;
-    width: fit-content;
-    font-size: 16px;
-    padding: 10px 18px;
-  }
 
   /* SEARCH */
   .search-box {

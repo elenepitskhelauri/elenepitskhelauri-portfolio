@@ -176,7 +176,7 @@ if (!sessionStorage.getItem("visited")) {
   let lastMarkedElements = [];
 
   const sectionAliases = [
-    { label: "Home", keywords: ["home", "top", "main", "cv"], target: "home", type: "section" },
+    { label: "Home", keywords: ["home", "top", "main"], target: "home", type: "section" },
     { label: "About", keywords: ["about", "about me", "intro", "introduction"], target: "about", type: "section" },
     { label: "Skills", keywords: ["skills", "programming", "development", "python", "javascript", "html", "css", "c++", "robotics", "quantum", "ai", "ml", "full stack", "full-stack", "secops", "devops", "prompt engineering"], target: "skills", type: "section" },
     { label: "Projects", keywords: ["projects", "project", "github", "smartpitskhela", "about me script", "robot"], target: "projects", type: "section" },
