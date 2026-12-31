@@ -4,31 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elene Pitskhelauri</title>
+  <meta name="description" content="Elene Pitskhelauri — computer engineering, full-stack development, AI, robotics, projects and achievements.">
+  <meta name="theme-color" content="#fff4dc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css"/>
+  <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
   <link rel="icon" href="img/icon.png">
 </head>
 <body>
-<!-- VANTA BACKGROUND -->
-<div id="bg"></div>
-
-<button id="themeToggle" class="theme-toggle">
-  <img id="themeIcon" src="img/moon.png" alt="theme icon">
-  <span id="themeText">Dark Mode</span>
-</button>
-
-
-<img src="branches/branches.png" alt="" class="floating-branch branch-left" />
-
-<!-- ALL WEBSITE CONTENT GOES INSIDE THIS -->
+<a class="skip-link" href="#home">Skip to content</a>
 <div class="content">
-
-    <div id="home"></div>
-
-  <div class="menu-toggle" id="menuToggle">
-  ☰
-  </div>
-    <!-- TOP HEADER CONTAINER (white/cream background) -->
-    <nav class="nav" id="navMenu">
+  <div class="site-bar">
+    <a class="brand" href="#home" aria-label="Elene Pitskhelauri — home">
+      <img src="golden-assets/logo.webp" alt="Elene Pitskhelauri original logo" width="150" height="100">
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="nav" id="navMenu" aria-label="Main navigation">
        <a href="#home">Home</a>
        <a href="#about">About</a>
        <a href="#skills">Skills</a>
@@ -40,11 +33,72 @@
        <a href="#languages">Languages</a>
        <a href="#contact">Contact</a>
     </nav>
-
-    <div class="white-box">
-        <h1 class="name"><i>Elene Pitskhelauri</i></h1>
+    <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span class="toggle-stars" aria-hidden="true">✦</span>
+      <span class="toggle-knob" aria-hidden="true"><span class="toggle-sun">☀</span><span class="toggle-moon">☾</span></span>
+      <span class="sr-only" id="themeText">Enable dark mode</span>
+    </button>
+  </div>
+  <header class="hero" id="home">
+    <div class="hero-ribbon hero-ribbon-top" aria-hidden="true"></div>
+    <div class="hero-ribbon hero-ribbon-bottom" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="intro">
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1>Elene<br><span>Pitskhelauri</span></h1>
+        <p class="hero-tagline">Engineering ideas into reality.</p>
+        <p class="hero-specialties">Computer Engineering · Full-Stack Development · AI &amp; Robotics</p>
+              <p>
+        I am a computer engineering student with knowledge and hands-on
+        experience in software engineering and full-stack development (both
+        front-end and back-end). I have practical exposure to quantum computing
+        and AI development from my lab work, and I enjoy building different
+        projects to keep learning and improving my skills.
+      </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#selected-work">Explore my work</a>
+          <a class="text-button" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="orbit-scene">
+          <div class="orbit-ring ring-back"></div>
+          <div class="orbit-ring ring-secondary"></div>
+          <div class="lion-float">
+            <img class="lioness" src="golden-assets/lioness.webp" width="1050" height="1050" alt="" fetchpriority="high">
+          </div>
+          <div class="orbit-ring ring-front"></div>
+          <span class="orbit-ball ball-one"></span>
+          <span class="orbit-ball ball-two"></span>
+          <span class="orbit-ball ball-three"></span>
+          <span class="gold-diamond"></span>
+          <span class="scene-sparkle sparkle-one">✦</span><span class="scene-sparkle sparkle-two">✧</span>
+        </div>
+      </div>
+      <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false">Pause motion</button>
     </div>
-<div class="search-container">
+  </header>
+  <main>
+    <section id="selected-work" class="selected-work">
+      <h2>Selected work</h2>
+      <div class="featured-grid">
+        <article class="featured-project">
+          <a class="project-showcase" href="https://learnambavi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open AMBAVI live website">
+            <div class="laptop"><div class="laptop-screen"><img src="golden-assets/ambavi.jpg" alt="Actual AMBAVI homepage, Georgian language learning platform" width="1348" height="926" loading="lazy"></div><div class="laptop-base"></div></div>
+          </a>
+          <div class="featured-caption"><div><h3>AMBAVI</h3><p>Georgian language learning platform</p><p class="featured-description">Interactive lessons, handwriting, real-life conversations and career-specific Georgian courses.</p></div><a class="visit-link" href="https://learnambavi.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site</a></div>
+        </article>
+        <article class="featured-project">
+          <a class="project-showcase emp-showcase" href="https://emporbridge.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open EmporBridge live website">
+            <div class="laptop"><div class="laptop-screen"><img src="golden-assets/emporbridge.jpg" alt="Actual EmporBridge homepage, student opportunity discovery platform" width="1348" height="926" loading="lazy"></div><div class="laptop-base"></div></div>
+          </a>
+          <div class="featured-caption"><div><h3>EmporBridge</h3><p>Student opportunity discovery platform</p><p class="featured-description">Internships, jobs, scholarships, courses, projects and international opportunities in one place.</p></div><a class="visit-link" href="https://emporbridge.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site</a></div>
+        </article>
+      </div>
+      <a class="all-projects-link" href="#projects">View all projects</a>
+    </section>
+    <div class="search-container">
   <div class="search-box">
     <input
       type="text"
@@ -57,24 +111,10 @@
     <ul id="searchSuggestions" class="search-suggestions"></ul>
   </div>
 </div>
-  <!-- Header -->
-  <header>
-    <div class="intro">
-      <h1>Hello, I'm <span>Elene Pitskhelauri</span></h1>
-      <p>
-        I am a computer engineering student with knowledge and hands-on
-        experience in software engineering and full-stack development (both
-        front-end and back-end). I have practical exposure to quantum computing
-        and AI development from my lab work, and I enjoy building different
-        projects to keep learning and improving my skills.
-      </p>
-    </div>
-    <img src="img/myphoto.jpg" alt="Elene's Photo" class="profile-pic" />
-  </header>
-
   <!-- ABOUT -->
   <section id="about">
     <h2>About Me</h2>
+    <div class="about-layout"><div class="portrait-frame"><img src="img/myphoto.jpg" alt="Elene's Photo" class="profile-pic" loading="lazy"></div><div class="about-copy">
     <p>
 💻 Computer Engineering student at The University of Georgia(Tbilisi,Georgia) and 
 at the Linnaeus University(Vaxjo, Sweden) with a strong GPA and passion for technology.
@@ -98,7 +138,8 @@ software engineering / AI / full-stack development roles,engineering.
 📩Open to internships, collaborations, and innovative projects 
 where I can apply my skills and keep learning.
     </p>
-  </section>
+  </div></div>
+</section>
 
 <!-- SKILLS -->
 <section id="skills">
@@ -354,11 +395,12 @@ where I can apply my skills and keep learning.
   <!-- PROJECTS -->
   <section id="projects">
     <h2>Projects</h2>
+<div class="projects-grid">
 
     <div class="project">
       <h3>About Me Script</h3>
       <p>A simple Python script describing myself.</p>
-      <a href="https://github.com/elenepitskhelauri/about_elene_pitskhelauri" target="_blank">
+      <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/about_elene_pitskhelauri" target="_blank">
         View on GitHub →
       </a>
     </div>
@@ -368,8 +410,8 @@ where I can apply my skills and keep learning.
       <p>A library-assistant robot made for a STEM competition.</p>
 
       <div class="project-images">
-        <img src="projects/smart-drawing.jpg" onclick="openImage('projects/smart-drawing.jpg')" />
-        <img src="projects/smartpitskhela.jpg" onclick="openImage('projects/smartpitskhela.jpg')" />
+        <img loading="lazy" src="projects/smart-drawing.jpg" onclick="openImage('projects/smart-drawing.jpg')" />
+        <img loading="lazy" src="projects/smartpitskhela.jpg" onclick="openImage('projects/smartpitskhela.jpg')" />
       </div>
     </div>
 
@@ -377,10 +419,10 @@ where I can apply my skills and keep learning.
   <h3>Suzuki Advertisement Website</h3>
   <p>A responsive promotional website for Suzuki, built using HTML,CSS and Javascript with a focus on layout, styling, and modern web design.</p>
   
-  <a href="https://github.com/elenepitskhelauri/ad-development-suzuki" target="_blank">
+  <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/ad-development-suzuki" target="_blank">
     View on GitHub →
   </a>
-  <a href="https://elenepitskhelauri.github.io/ad-development-suzuki/" target="_blank">
+  <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/ad-development-suzuki/" target="_blank">
     View a Real Live Site →
   </a>
 </div>
@@ -390,10 +432,10 @@ where I can apply my skills and keep learning.
   <p>A clean and structured nutrition label built using HTML and CSS, focusing on typography, spacing, and layout accuracy.</p>
 
   <div class="project-links">
-    <a href="https://github.com/elenepitskhelauri/nutrition-label-project" target="_blank">
+    <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/nutrition-label-project" target="_blank">
       View on GitHub →
     </a>
-    <a href="https://elenepitskhelauri.github.io/nutrition-label-project/" target="_blank">
+    <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/nutrition-label-project/" target="_blank">
       View a Real Live Site →
     </a>
   </div>
@@ -403,10 +445,10 @@ where I can apply my skills and keep learning.
   <p>Cute interactive cat project built with HTML, CSS, and JavaScript</p>
 
   <div class="project-links">
-    <a href="https://github.com/elenepitskhelauri/cat-project" target="_blank">
+    <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/cat-project" target="_blank">
       View on GitHub →
     </a>
-    <a href="https://elenepitskhelauri.github.io/cat-project/" target="_blank">
+    <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/cat-project/" target="_blank">
       View a Real Live Site →
     </a>
   </div>
@@ -416,10 +458,10 @@ where I can apply my skills and keep learning.
   <p>Beautiful animated Ferris wheel built with HTML and CSS.</p>
 
   <div class="project-links">
-    <a href="https://github.com/elenepitskhelauri/ferris-wheel-project" target="_blank">
+    <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/ferris-wheel-project" target="_blank">
       View on GitHub →
     </a>
-    <a href="https://elenepitskhelauri.github.io/ferris-wheel-project/" target="_blank">
+    <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/ferris-wheel-project/" target="_blank">
       View a Real Live Site →
     </a>
   </div>
@@ -429,10 +471,10 @@ where I can apply my skills and keep learning.
   <p>Responsive product landing page built with HTML and CSS, featuring a fixed navbar, email form, product demo section, and pricing cards.</p>
 
   <div class="project-links">
-    <a href="https://github.com/elenepitskhelauri/product-landing-page" target="_blank">
+    <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/product-landing-page" target="_blank">
       View on GitHub →
     </a>
-    <a href="https://elenepitskhelauri.github.io/product-landing-page/" target="_blank">
+    <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/product-landing-page/" target="_blank">
       View a Real Live Site →
     </a>
   </div>
@@ -442,10 +484,10 @@ where I can apply my skills and keep learning.
   <p>Responsive city-themed web project built with HTML and CSS, featuring a clean layout and modern visual design.</p>
 
   <div class="project-links">
-    <a href="https://github.com/elenepitskhelauri/city-project" target="_blank">
+    <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/city-project" target="_blank">
       View on GitHub →
     </a>
-    <a href="https://elenepitskhelauri.github.io/city-project/" target="_blank">
+    <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/city-project/" target="_blank">
       View a Real Live Site →
     </a>
   </div>
@@ -455,10 +497,10 @@ where I can apply my skills and keep learning.
   <p>Responsive magazine-style article layout built with HTML and CSS, featuring CSS Grid, typography, images, and modern page structure.</p>
 
   <div class="project-links">
-    <a href="https://github.com/elenepitskhelauri/build-a-magazine" target="_blank">
+    <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/build-a-magazine" target="_blank">
       View on GitHub →
     </a>
-    <a href="https://elenepitskhelauri.github.io/build-a-magazine/" target="_blank">
+    <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/build-a-magazine/" target="_blank">
       View a Real Live Site →
     </a>
   </div>
@@ -468,10 +510,10 @@ where I can apply my skills and keep learning.
   <p>Interactive quiz web built with HTML, CSS,featuring dynamic questions and user feedback.</p>
 
   <div class="project-links">
-    <a href="https://github.com/elenepitskhelauri/quiz" target="_blank">
+    <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/quiz" target="_blank">
       View on GitHub →
     </a>
-    <a href="https://elenepitskhelauri.github.io/quiz/" target="_blank">
+    <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/quiz/" target="_blank">
       View a Real Live Site →
     </a>
   </div>
@@ -481,10 +523,10 @@ where I can apply my skills and keep learning.
   <p>Cute penguin illustration built with HTML and CSS, showcasing creative design and positioning techniques.</p>
 
   <div class="project-links">
-    <a href="https://github.com/elenepitskhelauri/penguin" target="_blank">
+    <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/penguin" target="_blank">
       View on GitHub →
     </a>
-    <a href="https://elenepitskhelauri.github.io/penguin/" target="_blank">
+    <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/penguin/" target="_blank">
       View a Real Live Site →
     </a>
   </div>
@@ -494,10 +536,10 @@ where I can apply my skills and keep learning.
   <p>A modern and responsive Todo List web app built with HTML, CSS, and JavaScript featuring task management, priorities, categories, progress tracking, multilingual support, notifications, and local storage persistence.</p>
 
   <div class="project-links">
-    <a href="https://github.com/elenepitskhelauri/to-do-list" target="_blank">
+    <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri/to-do-list" target="_blank">
       View on GitHub →
     </a>
-    <a href="https://elenepitskhelauri.github.io/to-do-list/" target="_blank">
+    <a rel="noopener noreferrer" href="https://elenepitskhelauri.github.io/to-do-list/" target="_blank">
       View a Real Live Site →
     </a>
   </div>
@@ -587,10 +629,10 @@ where I can apply my skills and keep learning.
     </a>
   </div>
 </div>
-```
 
  
-  </section>
+  </div>
+</section>
 
   <!-- EDUCATION -->
   <section id="education">
@@ -611,8 +653,8 @@ where I can apply my skills and keep learning.
     <h3>Immerse Education Essay Competition — Scholarship Award to Study at Oxford University or at Cambridge University</h3>
     <div class="achievement-images">
 <div class="image-row">
-  <a href="achievements/scholarship.jpg" target="_blank"><img src="achievements/scholarship.jpg" alt=""></a>
-  <a href="achievements/email.jpg" target="_blank"><img src="achievements/email.jpg" alt=""></a>
+  <a rel="noopener noreferrer" href="achievements/scholarship.jpg" target="_blank"><img loading="lazy" src="achievements/scholarship.jpg" alt=""></a>
+  <a rel="noopener noreferrer" href="achievements/email.jpg" target="_blank"><img loading="lazy" src="achievements/email.jpg" alt=""></a>
 </div>
 
     <p>
@@ -620,13 +662,14 @@ where I can apply my skills and keep learning.
       <strong>30% scholarship</strong> to study Computer Science at Oxford or Cambridge Universities
     </p>
   </div>
+  </div>
 <!-- CATHAYS HIGH SCHOOL ACHIEVEMENT -->
 <div class="achievement">
 <h3>Cathays High School</h3>
   <div class="achievement-images">
 <div class="image-row">
-  <a href="achievements/cathays-high-school.jpg" target="_blank"><img src="achievements/cathays-high-school.jpg"></a>
-  <a href="achievements/cathays-2020-2021.jpg" target="_blank"><img src="achievements/cathays-2020-2021.jpg"></a>
+  <a rel="noopener noreferrer" href="achievements/cathays-high-school.jpg" target="_blank"><img loading="lazy" src="achievements/cathays-high-school.jpg"></a>
+  <a rel="noopener noreferrer" href="achievements/cathays-2020-2021.jpg" target="_blank"><img loading="lazy" src="achievements/cathays-2020-2021.jpg"></a>
 </div>
 
 
@@ -635,6 +678,7 @@ where I can apply my skills and keep learning.
   </p>
 
 </div>
+</div>
 
 <!-- Erasmus+ Exchange -->
 <div class="achievement">
@@ -642,10 +686,10 @@ where I can apply my skills and keep learning.
   <p>Växjö, Sweden — Academic Year 2024–2025</p>
 
   <div class="image-row">
-    <a href="achievements/linnaeus1.jpg" target="_blank"><img src="achievements/linnaeus1.jpg" alt=""></a>
-    <a href="achievements/linnaeus2.jpg" target="_blank"><img src="achievements/linnaeus2.jpg" alt=""></a>
-    <a href="achievements/linnaeus3.jpg" target="_blank"><img src="achievements/linnaeus3.jpg" alt=""></a>
-    <a href="achievements/linnaeus4.jpg" target="_blank"><img src="achievements/linnaeus4.jpg" alt=""></a>
+    <a rel="noopener noreferrer" href="achievements/linnaeus1.jpg" target="_blank"><img loading="lazy" src="achievements/linnaeus1.jpg" alt=""></a>
+    <a rel="noopener noreferrer" href="achievements/linnaeus2.jpg" target="_blank"><img loading="lazy" src="achievements/linnaeus2.jpg" alt=""></a>
+    <a rel="noopener noreferrer" href="achievements/linnaeus3.jpg" target="_blank"><img loading="lazy" src="achievements/linnaeus3.jpg" alt=""></a>
+    <a rel="noopener noreferrer" href="achievements/linnaeus4.jpg" target="_blank"><img loading="lazy" src="achievements/linnaeus4.jpg" alt=""></a>
   </div>
 
   <p class="achievement-description">
@@ -661,19 +705,18 @@ where I can apply my skills and keep learning.
     forever remain a defining and cherished period in my educational journey.
   </p>
 
-  <a href="./achievements/letteroflnu.pdf" target="_blank" class="view-link">View Letter of Enrollment →</a>
-  <a href="https://www.instagram.com/p/DAYaB3AoRqv/" target="_blank" class="view-link">View Instagram Post →</a>
+  <a rel="noopener noreferrer" href="./achievements/letteroflnu.pdf" target="_blank" class="view-link">View Letter of Enrollment →</a>
+  <a rel="noopener noreferrer" href="https://www.instagram.com/p/DAYaB3AoRqv/" target="_blank" class="view-link">View Instagram Post →</a>
 </div>
 
-</section>
   <section id="tsemi-stem-camp" class="achievement-box">
   <h2>Tsemi STEM Camp — 2023</h2>
 
  <div class="image-row">
-    <a href="achievements/tsemi1.jpg" target="_blank"><img src="achievements/tsemi1.jpg" alt="Tsemi 1"></a>
-    <a href="achievements/tsemi2.jpg" target="_blank"><img src="achievements/tsemi2.jpg" alt="Tsemi 2"></a>
-    <a href="achievements/tsemi3.jpg" target="_blank"><img src="achievements/tsemi3.jpg" alt="Tsemi 3"></a>
-    <a href="achievements/tsemi4.jpg" target="_blank"><img src="achievements/tsemi4.jpg" alt="Tsemi 4"></a>
+    <a rel="noopener noreferrer" href="achievements/tsemi1.jpg" target="_blank"><img loading="lazy" src="achievements/tsemi1.jpg" alt="Tsemi 1"></a>
+    <a rel="noopener noreferrer" href="achievements/tsemi2.jpg" target="_blank"><img loading="lazy" src="achievements/tsemi2.jpg" alt="Tsemi 2"></a>
+    <a rel="noopener noreferrer" href="achievements/tsemi3.jpg" target="_blank"><img loading="lazy" src="achievements/tsemi3.jpg" alt="Tsemi 3"></a>
+    <a rel="noopener noreferrer" href="achievements/tsemi4.jpg" target="_blank"><img loading="lazy" src="achievements/tsemi4.jpg" alt="Tsemi 4"></a>
   </div>
 
   <div class="achievement-description">
@@ -684,10 +727,10 @@ where I can apply my skills and keep learning.
   </div>
 
 <div class="image-row">
-    <a href="achievements/tsemi5.jpg" target="_blank"><img src="achievements/tsemi5.jpg" alt="Tsemi 5"></a>
-    <a href="achievements/tsemi6.jpg" target="_blank"><img src="achievements/tsemi6.jpg" alt="Tsemi 6"></a>
-    <a href="achievements/tsemi7.jpg" target="_blank"><img src="achievements/tsemi7.jpg" alt="Tsemi 7"></a>
-    <a href="achievements/tsemi8.jpg" target="_blank"><img src="achievements/tsemi8.jpg" alt="Tsemi 8"></a>
+    <a rel="noopener noreferrer" href="achievements/tsemi5.jpg" target="_blank"><img loading="lazy" src="achievements/tsemi5.jpg" alt="Tsemi 5"></a>
+    <a rel="noopener noreferrer" href="achievements/tsemi6.jpg" target="_blank"><img loading="lazy" src="achievements/tsemi6.jpg" alt="Tsemi 6"></a>
+    <a rel="noopener noreferrer" href="achievements/tsemi7.jpg" target="_blank"><img loading="lazy" src="achievements/tsemi7.jpg" alt="Tsemi 7"></a>
+    <a rel="noopener noreferrer" href="achievements/tsemi8.jpg" target="_blank"><img loading="lazy" src="achievements/tsemi8.jpg" alt="Tsemi 8"></a>
   </div>
 </section>
 <section id="borjomi-ceremony" class="achievement-card">
@@ -700,10 +743,10 @@ where I can apply my skills and keep learning.
   </p>
 
   <div class="image-row">
-    <a href="achievements/borjomi1.jpg" target="_blank"><img src="achievements/borjomi1.jpg" alt="Borjomi ceremony group"></a>
-    <a href="achievements/borjomi2.jpg" target="_blank"><img src="achievements/borjomi2.jpg" alt="With Czech Embassy representative"></a>
-    <a href="achievements/borjomi3.jpg" target="_blank"><img src="achievements/borjomi3.jpg" alt="Memorial plaque of Jan Přibyl"></a>
-    <a href="achievements/borjomi4.jpg" target="_blank"><img src="achievements/borjomi4.jpg" alt="Borjomi visit"></a>
+    <a rel="noopener noreferrer" href="achievements/borjomi1.jpg" target="_blank"><img loading="lazy" src="achievements/borjomi1.jpg" alt="Borjomi ceremony group"></a>
+    <a rel="noopener noreferrer" href="achievements/borjomi2.jpg" target="_blank"><img loading="lazy" src="achievements/borjomi2.jpg" alt="With Czech Embassy representative"></a>
+    <a rel="noopener noreferrer" href="achievements/borjomi3.jpg" target="_blank"><img loading="lazy" src="achievements/borjomi3.jpg" alt="Memorial plaque of Jan Přibyl"></a>
+    <a rel="noopener noreferrer" href="achievements/borjomi4.jpg" target="_blank"><img loading="lazy" src="achievements/borjomi4.jpg" alt="Borjomi visit"></a>
   </div>
 </section>
 <!-- All Healthy – All Happy (Step 1), Slovenia -->
@@ -717,17 +760,17 @@ where I can apply my skills and keep learning.
   </p>
 
   <div class="image-row">
-    <a href="achievements/slovenia1.jpg" target="_blank">
-      <img src="achievements/slovenia1.jpg" alt="All Healthy All Happy – Slovenia">
+    <a rel="noopener noreferrer" href="achievements/slovenia1.jpg" target="_blank">
+      <img loading="lazy" src="achievements/slovenia1.jpg" alt="All Healthy All Happy – Slovenia">
     </a>
-    <a href="achievements/slovenia2.jpg" target="_blank">
-      <img src="achievements/slovenia2.jpg" alt="All Healthy All Happy – Slovenia">
+    <a rel="noopener noreferrer" href="achievements/slovenia2.jpg" target="_blank">
+      <img loading="lazy" src="achievements/slovenia2.jpg" alt="All Healthy All Happy – Slovenia">
     </a>
-    <a href="achievements/slovenia3.jpg" target="_blank">
-      <img src="achievements/slovenia3.jpg" alt="All Healthy All Happy – Slovenia">
+    <a rel="noopener noreferrer" href="achievements/slovenia3.jpg" target="_blank">
+      <img loading="lazy" src="achievements/slovenia3.jpg" alt="All Healthy All Happy – Slovenia">
     </a>
-    <a href="achievements/slovenia4.jpg" target="_blank">
-      <img src="achievements/slovenia4.jpg" alt="All Healthy All Happy – Slovenia">
+    <a rel="noopener noreferrer" href="achievements/slovenia4.jpg" target="_blank">
+      <img loading="lazy" src="achievements/slovenia4.jpg" alt="All Healthy All Happy – Slovenia">
     </a>
   </div>
 
@@ -779,17 +822,17 @@ where I can apply my skills and keep learning.
   </p>
 
   <div class="image-row">
-    <a href="achievements/norway1.jpg" target="_blank">
-      <img src="achievements/norway1.jpg" alt="All Healthy All Happy – group photo 1">
+    <a rel="noopener noreferrer" href="achievements/norway1.jpg" target="_blank">
+      <img loading="lazy" src="achievements/norway1.jpg" alt="All Healthy All Happy – group photo 1">
     </a>
-    <a href="achievements/norway2.jpg" target="_blank">
-      <img src="achievements/norway2.jpg" alt="All Healthy All Happy – group photo 2">
+    <a rel="noopener noreferrer" href="achievements/norway2.jpg" target="_blank">
+      <img loading="lazy" src="achievements/norway2.jpg" alt="All Healthy All Happy – group photo 2">
     </a>
-    <a href="achievements/norway3.jpg" target="_blank">
-      <img src="achievements/norway3.jpg" alt="All Healthy All Happy – group photo 3">
+    <a rel="noopener noreferrer" href="achievements/norway3.jpg" target="_blank">
+      <img loading="lazy" src="achievements/norway3.jpg" alt="All Healthy All Happy – group photo 3">
     </a>
-    <a href="achievements/norway4.jpg" target="_blank">
-      <img src="achievements/norway4.jpg" alt="All Healthy All Happy – Norway view">
+    <a rel="noopener noreferrer" href="achievements/norway4.jpg" target="_blank">
+      <img loading="lazy" src="achievements/norway4.jpg" alt="All Healthy All Happy – Norway view">
     </a>
   </div>
 
@@ -857,10 +900,10 @@ where I can apply my skills and keep learning.
 
   <div class="achievement-images">
     <div class="image-row">
-      <a href="achievements/stem1.jpg" target="_blank"><img src="achievements/stem1.jpg"></a>
-      <a href="achievements/stem2.jpg" target="_blank"><img src="achievements/stem2.jpg"></a>
-      <a href="achievements/stem3.jpg" target="_blank"><img src="achievements/stem3.jpg"></a>
-      <a href="achievements/stem4.jpg" target="_blank"><img src="achievements/stem4.jpg"></a>
+      <a rel="noopener noreferrer" href="achievements/stem1.jpg" target="_blank"><img loading="lazy" src="achievements/stem1.jpg"></a>
+      <a rel="noopener noreferrer" href="achievements/stem2.jpg" target="_blank"><img loading="lazy" src="achievements/stem2.jpg"></a>
+      <a rel="noopener noreferrer" href="achievements/stem3.jpg" target="_blank"><img loading="lazy" src="achievements/stem3.jpg"></a>
+      <a rel="noopener noreferrer" href="achievements/stem4.jpg" target="_blank"><img loading="lazy" src="achievements/stem4.jpg"></a>
     </div>
   </div>
 </div>
@@ -880,19 +923,19 @@ where I can apply my skills and keep learning.
 
     <div class="achievement-images">
         <div class="image-row">
-            <a href="achievements/ambavi-award.jpg" target="_blank">
+            <a rel="noopener noreferrer" href="achievements/ambavi-award.jpg" target="_blank">
                 <img src="achievements/ambavi-award.jpg"
                      alt="Ambavi team receiving the award"
                      loading="lazy">
             </a>
 
-            <a href="achievements/ambavi-team.jpg" target="_blank">
+            <a rel="noopener noreferrer" href="achievements/ambavi-team.jpg" target="_blank">
                 <img src="achievements/ambavi-team.jpg"
                      alt="Ambavi startup team"
                      loading="lazy">
             </a>
 
-            <a href="achievements/ambavi-pitch.jpg" target="_blank">
+            <a rel="noopener noreferrer" href="achievements/ambavi-pitch.jpg" target="_blank">
                 <img src="achievements/ambavi-pitch.jpg"
                      alt="Presenting Ambavi at EduCreathon"
                      loading="lazy">
@@ -945,18 +988,7 @@ where I can apply my skills and keep learning.
         Explore AMBAVI →
     </a>
 </div>
-
-
-
 </section>
-
-
-
-</section>
-
-
-
-
 
  <!-- CERTIFICATES -->
 <section id="certificates" class="rooted">
@@ -968,7 +1000,7 @@ where I can apply my skills and keep learning.
     <div class="certificate">
       <h3>Introduction to Physical Computing</h3>
       <p>Lancaster University & Institute of Coding — 2022</p>
-      <a href="certificates/physical-computing.pdf" target="_blank">View Certificate →</a>
+      <a rel="noopener noreferrer" href="certificates/physical-computing.pdf" target="_blank">View Certificate →</a>
       <p class="cert-description">
         Learned fundamentals of electronics and physical computing using sensors and microcontrollers.
       </p>
@@ -978,8 +1010,8 @@ where I can apply my skills and keep learning.
     <div class="certificate">
       <h3>National Geographic Learning Webinar</h3>
       <p>National Geographic Learning — 2022</p>
-      <a href="certificates/nationalgeographic.JPG" target="_blank">
-    <img src="certificates/nationalgeographic.JPG" alt="National Geographic Certificate" class="cert-thumb" />
+      <a rel="noopener noreferrer" href="certificates/nationalgeographic.JPG" target="_blank">
+    <img loading="lazy" src="certificates/nationalgeographic.JPG" alt="National Geographic Certificate" class="cert-thumb" />
   </a>
       <p class="cert-description">
         Completed the National Geographic Learning webinar on delivering effective reading lessons, hosted by Alex Warren.
@@ -990,7 +1022,7 @@ where I can apply my skills and keep learning.
     <div class="certificate">
       <h3>Artificial Intelligence — Digital Skills</h3>
       <p>Accenture — 2022</p>
-      <a href="certificates/artificial-intelligence_certificate_of_achievement_10hf8zx.pdf" target="_blank">View Certificate →</a>
+      <a rel="noopener noreferrer" href="certificates/artificial-intelligence_certificate_of_achievement_10hf8zx.pdf" target="_blank">View Certificate →</a>
       <p class="cert-description">
         Learned Artificial Intelligence fundamentals, workplace impact, and future skills through Accenture’s Digital Skills AI program.
       </p>
@@ -1000,8 +1032,8 @@ where I can apply my skills and keep learning.
     <div class="certificate">
       <h3>Cursa — Python & English Courses</h3>
       <p>Cursa Platform — 2023</p>
-      <a href="certificates/cursa_python_english.png" target="_blank">
-    <img src="certificates/cursa_python_english.png" alt="Cursa Certificate" class="cert-thumb" />
+      <a rel="noopener noreferrer" href="certificates/cursa_python_english.png" target="_blank">
+    <img loading="lazy" src="certificates/cursa_python_english.png" alt="Cursa Certificate" class="cert-thumb" />
   </a>
       <p class="cert-description">
         Completed English and Python lessons, improving language and programming skills.
@@ -1012,8 +1044,8 @@ where I can apply my skills and keep learning.
     <div class="certificate">
       <h3>Ilia State University</h3>
       <p>Tbilisi, Georgia — 2023</p>
-      <a href="certificates/IMG_0536.jpg" target="_blank">
-    <img src="certificates/IMG_0536.jpg" alt="Ilia State University Certificate" class="cert-thumb" />
+      <a rel="noopener noreferrer" href="certificates/IMG_0536.jpg" target="_blank">
+    <img loading="lazy" src="certificates/IMG_0536.jpg" alt="Ilia State University Certificate" class="cert-thumb" />
   </a>
       <p class="cert-description">
         Certificate awarded for participation in an educational cultural program.
@@ -1024,8 +1056,8 @@ where I can apply my skills and keep learning.
     <div class="certificate">
       <h3>Creative Writing & Critical Reading</h3>
       <p>OpenLearn — The Open University — 2022</p>
-      <a href="certificates/open-university.jpg" target="_blank">
-    <img src="certificates/open-university.jpg" alt="OpenLearn Certificate" class="cert-thumb" />
+      <a rel="noopener noreferrer" href="certificates/open-university.jpg" target="_blank">
+    <img loading="lazy" src="certificates/open-university.jpg" alt="OpenLearn Certificate" class="cert-thumb" />
   </a>
       <p class="cert-description">
         Completed an 8-hour course in creative writing and reading skills from The Open University.
@@ -1036,8 +1068,8 @@ where I can apply my skills and keep learning.
     <div class="certificate">
       <h3>Learning for a Sustainable Future — COP26</h3>
       <p>FutureLearn — University of Edinburgh / British Council — 2022</p>
-      <a href="certificates/edinburgh.jpg" target="_blank">
-    <img src="certificates/edinburgh.jpg" alt="FutureLearn Certificate" class="cert-thumb" />
+      <a rel="noopener noreferrer" href="certificates/edinburgh.jpg" target="_blank">
+    <img loading="lazy" src="certificates/edinburgh.jpg" alt="FutureLearn Certificate" class="cert-thumb" />
   </a>
       <p class="cert-description">
         Studied sustainability issues during the UN Climate Change COP26 with Edinburgh University.
@@ -1048,8 +1080,8 @@ where I can apply my skills and keep learning.
     <div class="certificate">
       <h3>ChatGPT Complete Guide</h3>
       <p>Udemy — 2023</p>
-      <a href="certificates/udemy.png" target="_blank">
-    <img src="certificates/udemy.png" alt="Udemy Certificate" class="cert-thumb" />
+      <a rel="noopener noreferrer" href="certificates/udemy.png" target="_blank">
+    <img loading="lazy" src="certificates/udemy.png" alt="Udemy Certificate" class="cert-thumb" />
   </a>
       <p class="cert-description">
         Completed an 11-hour Udemy course covering OpenAI API, AI Tools, and ChatGPT 4.
@@ -1060,8 +1092,8 @@ where I can apply my skills and keep learning.
     <div class="certificate">
       <h3>English & Russian Reading</h3>
       <p>Cursa — 2023</p>
-       <a href="certificates/cursa.png" target="_blank">
-    <img src="certificates/cursa.png" alt="Cursa Certificate" class="cert-thumb" />
+       <a rel="noopener noreferrer" href="certificates/cursa.png" target="_blank">
+    <img loading="lazy" src="certificates/cursa.png" alt="Cursa Certificate" class="cert-thumb" />
   </a>
       <p class="cert-description">
         Completed EnglishBanana & Russian grammar reading courses via the Cursa platform.
@@ -1075,7 +1107,7 @@ where I can apply my skills and keep learning.
       <p class="cert-description">
         8-hour foundational course on VR technologies and immersive design.
       </p>
-      <a href="certificates/introduction-to-virtual-reality_certificate_of_achievement_h4pbfev.pdf" target="_blank" class="view-link">View Certificate →</a>
+      <a rel="noopener noreferrer" href="certificates/introduction-to-virtual-reality_certificate_of_achievement_h4pbfev.pdf" target="_blank" class="view-link">View Certificate →</a>
     </div>
 
     <!-- 11 -->
@@ -1085,14 +1117,14 @@ where I can apply my skills and keep learning.
       <p class="cert-description">
         Certificate of Appreciation from Alterbridge University for participation in the essay contest “My Profession”.
       </p>
-      <a href="certificates/altebridge-university.pdf" target="_blank" class="view-link">View Certificate →</a>
+      <a rel="noopener noreferrer" href="certificates/altebridge-university.pdf" target="_blank" class="view-link">View Certificate →</a>
     </div>
 <!-- Additional Certificates -->
 <div class="certificate">
   <h3>U.S. Embassy Summer Reading Challenge (Gold Level)</h3>
   <p>Tbilisi, Georgia — 2021</p>
-  <a href="certificates/us-embassy.jpg" target="_blank">
-    <img src="certificates/us-embassy.jpg" alt="U.S. Embassy Certificate" class="cert-thumb" />
+  <a rel="noopener noreferrer" href="certificates/us-embassy.jpg" target="_blank">
+    <img loading="lazy" src="certificates/us-embassy.jpg" alt="U.S. Embassy Certificate" class="cert-thumb" />
   </a>
   <p class="cert-description">
     Achieved Gold Level recognition in the U.S. Embassy’s Summer Reading Challenge for reading over 373 pages in Georgian and English.
@@ -1102,8 +1134,8 @@ where I can apply my skills and keep learning.
 <div class="certificate">
   <h3>Introduction to Cyber Security: Stay Safe Online</h3>
   <p>OpenLearn — The Open University — 2023</p>
-  <a href="certificates/cybersecurity.jpg" target="_blank">
-    <img src="certificates/cybersecurity.jpg" alt="Cybersecurity Certificate" class="cert-thumb" />
+  <a rel="noopener noreferrer" href="certificates/cybersecurity.jpg" target="_blank">
+    <img loading="lazy" src="certificates/cybersecurity.jpg" alt="Cybersecurity Certificate" class="cert-thumb" />
   </a>
   <p class="cert-description">
     Completed a 24-hour course on online security, digital protection, and safe internet practices.
@@ -1113,8 +1145,8 @@ where I can apply my skills and keep learning.
 <div class="certificate">
   <h3>Social Media and Privacy</h3>
   <p>Hasso Plattner Institute — 2023</p>
-  <a href="certificates/socialmedia.jpg" target="_blank">
-    <img src="certificates/socialmedia.jpg" alt="Social Media Privacy Certificate" class="cert-thumb" />
+  <a rel="noopener noreferrer" href="certificates/socialmedia.jpg" target="_blank">
+    <img loading="lazy" src="certificates/socialmedia.jpg" alt="Social Media Privacy Certificate" class="cert-thumb" />
   </a>
   <p class="cert-description">
     Learned about privacy, cyberstalking, malware, and social media safety through OpenHPI’s international course.
@@ -1124,8 +1156,8 @@ where I can apply my skills and keep learning.
 <div class="certificate">
   <h3>Everyday Maths 2</h3>
   <p>OpenLearn — The Open University — 2023</p>
-  <a href="certificates/maths2.jpg" target="_blank">
-    <img src="certificates/maths2.jpg" alt="Everyday Maths 2 Certificate" class="cert-thumb" />
+  <a rel="noopener noreferrer" href="certificates/maths2.jpg" target="_blank">
+    <img loading="lazy" src="certificates/maths2.jpg" alt="Everyday Maths 2 Certificate" class="cert-thumb" />
   </a>
   <p class="cert-description">
     Completed a 48-hour mathematics course focusing on essential quantitative skills for study and work.
@@ -1135,8 +1167,8 @@ where I can apply my skills and keep learning.
 <div class="certificate">
   <h3>From Good to Great: Formative Assessment Webinar</h3>
   <p>Macmillan Education — 2023</p>
-  <a href="certificates/macmillan.jpg" target="_blank">
-    <img src="certificates/macmillan.jpg" alt="Macmillan Certificate" class="cert-thumb" />
+  <a rel="noopener noreferrer" href="certificates/macmillan.jpg" target="_blank">
+    <img loading="lazy" src="certificates/macmillan.jpg" alt="Macmillan Certificate" class="cert-thumb" />
   </a>
   <p class="cert-description">
     Attended a professional webinar on boosting exam writing skills using formative assessment techniques.
@@ -1148,16 +1180,16 @@ where I can apply my skills and keep learning.
   <p>Pearson Education — 2022</p>
 
   <div class="cert-row">
-    <a href="certificates/pearson1.jpg" target="_blank">
-      <img src="certificates/pearson1.jpg" class="cert-thumb" />
+    <a rel="noopener noreferrer" href="certificates/pearson1.jpg" target="_blank">
+      <img loading="lazy" src="certificates/pearson1.jpg" class="cert-thumb" />
     </a>
 
-    <a href="certificates/pearson2.jpg" target="_blank">
-      <img src="certificates/pearson2.jpg" class="cert-thumb" />
+    <a rel="noopener noreferrer" href="certificates/pearson2.jpg" target="_blank">
+      <img loading="lazy" src="certificates/pearson2.jpg" class="cert-thumb" />
     </a>
 
-    <a href="certificates/pearson3.jpg" target="_blank">
-      <img src="certificates/pearson3.jpg" class="cert-thumb" />
+    <a rel="noopener noreferrer" href="certificates/pearson3.jpg" target="_blank">
+      <img loading="lazy" src="certificates/pearson3.jpg" class="cert-thumb" />
     </a>
   </div>
 
@@ -1172,8 +1204,8 @@ where I can apply my skills and keep learning.
   <h3>Certificate of Participation — Ministry of Education and Science of Georgia, Justice House</h3>
   <p>Issued in 2024</p>
 
-  <a href="certificates/justice.jpg" target="_blank">
-    <img src="certificates/justice.jpg" alt="Certificate at the Justice House" class="cert-thumb" />
+  <a rel="noopener noreferrer" href="certificates/justice.jpg" target="_blank">
+    <img loading="lazy" src="certificates/justice.jpg" alt="Certificate at the Justice House" class="cert-thumb" />
   </a>
 
   <p class="cert-description">
@@ -1186,8 +1218,8 @@ where I can apply my skills and keep learning.
   <h3>AWS Training & Certification — Foundations of Prompt Engineering</h3>
   <p>Completed: November 15, 2025</p>
 
-  <a href="certificates/aws.jpg" target="_blank">
-    <img src="certificates/aws.jpg" alt="AWS Prompt Engineering Certificate" class="cert-thumb" />
+  <a rel="noopener noreferrer" href="certificates/aws.jpg" target="_blank">
+    <img loading="lazy" src="certificates/aws.jpg" alt="AWS Prompt Engineering Certificate" class="cert-thumb" />
   </a>
 
   <p class="cert-description">
@@ -1198,7 +1230,7 @@ where I can apply my skills and keep learning.
 
   <p>
     Certificate link:
-    <a href="blob:https://skillbuilder.aws/976be420-912b-4b5a-b5a2-3c958d1e8d0c" target="_blank">
+    <a rel="noopener noreferrer" href="blob:https://skillbuilder.aws/976be420-912b-4b5a-b5a2-3c958d1e8d0c" target="_blank">
       View on AWS Skill Builder
     </a>
   </p>
@@ -1207,8 +1239,8 @@ where I can apply my skills and keep learning.
   <h3>Google Security Operations – Fundamentals</h3>
   <p>Earned: November 17, 2025 (EST)</p>
 
-  <a href="certificates/google-fundamentals.jpg" target="_blank">
-    <img src="certificates/google-fundamentals.jpg"
+  <a rel="noopener noreferrer" href="certificates/google-fundamentals.jpg" target="_blank">
+    <img loading="lazy" src="certificates/google-fundamentals.jpg"
          alt="Google Security Operations – Fundamentals Badge"
          class="cert-thumb" />
   </a>
@@ -1222,7 +1254,7 @@ where I can apply my skills and keep learning.
 
   <p>
     Course link:
-    <a href="https://lnkd.in/e_WUrvny" target="_blank">
+    <a rel="noopener noreferrer" href="https://lnkd.in/e_WUrvny" target="_blank">
       Google Security Operations – Fundamentals
     </a>
   </p>
@@ -1231,8 +1263,8 @@ where I can apply my skills and keep learning.
   <h3>Google Security Operations – Deep Dive</h3>
   <p>Earned: November 17, 2025 (EST)</p>
 
-  <a href="certificates/google-deep-dive.jpg" target="_blank">
-    <img src="certificates/google-deep-dive.jpg"
+  <a rel="noopener noreferrer" href="certificates/google-deep-dive.jpg" target="_blank">
+    <img loading="lazy" src="certificates/google-deep-dive.jpg"
          alt="Google Security Operations – Deep Dive Badge"
          class="cert-thumb" />
   </a>
@@ -1246,7 +1278,7 @@ where I can apply my skills and keep learning.
 
   <p>
     Course link:
-    <a href="https://lnkd.in/eR2ffEpE" target="_blank">
+    <a rel="noopener noreferrer" href="https://lnkd.in/eR2ffEpE" target="_blank">
       Google Security Operations – Deep Dive
     </a>
   </p>
@@ -1256,15 +1288,15 @@ where I can apply my skills and keep learning.
 <div class="certificate">
   <h3>Introduction to SQL and Relational Databases</h3>
   <p>IBM Cognitive Class — 2025</p>
-  <a href="certificates/sql1.jpg" target="_blank">
-    <img src="certificates/sql1.jpg" alt="SQL Certificate 1" class="cert-thumb" />
+  <a rel="noopener noreferrer" href="certificates/sql1.jpg" target="_blank">
+    <img loading="lazy" src="certificates/sql1.jpg" alt="SQL Certificate 1" class="cert-thumb" />
   </a>
   <p class="cert-description">
     Learned core SQL concepts including querying, filtering, joins, and relational databases.
   </p>
   <p>
     Course link:
-    <a href="certificates/Introduction to SQL.pdf - Shortcut.lnk" target="_blank">
+    <a rel="noopener noreferrer" href="certificates/Introduction to SQL.pdf - Shortcut.lnk" target="_blank">
       Introduction to SQL
     </a>
   </p>
@@ -1274,15 +1306,15 @@ where I can apply my skills and keep learning.
   <div class="certificate">
     <h3>Intermediate SQL</h3>
     <p>IBM / Other Platform — 2025</p>
-    <a href="certificates/sql2.png" target="_blank">
-      <img src="certificates/sql2.png" alt="SQL Certificate 2" class="cert-thumb" />
+    <a rel="noopener noreferrer" href="certificates/sql2.png" target="_blank">
+      <img loading="lazy" src="certificates/sql2.png" alt="SQL Certificate 2" class="cert-thumb" />
     </a>
     <p class="cert-description">
       Built on SQL with advanced queries, subqueries, aggregations, and data analysis techniques for real-world datasets.
     </p>
     <p>
     Course link:
-    <a href="certificates/Intermediate SQL - Copy.pdf" target="_blank">
+    <a rel="noopener noreferrer" href="certificates/Intermediate SQL - Copy.pdf" target="_blank">
       Intermediate SQl
     </a>
   </p>
@@ -1290,20 +1322,21 @@ where I can apply my skills and keep learning.
   <div class="certificate">
   <h3>Responsive Web Design Developer</h3>
   <p>freeCodeCamp — 2026</p>
-  <a href="certificates/responsivedeveloper.jpg" target="_blank">
-    <img src="certificates/responsivedeveloper.jpg" alt="Responsive Web Developer Certificate" class="cert-thumb" />
+  <a rel="noopener noreferrer" href="certificates/responsivedeveloper.jpg" target="_blank">
+    <img loading="lazy" src="certificates/responsivedeveloper.jpg" alt="Responsive Web Developer Certificate" class="cert-thumb" />
   </a>
   <p class="cert-description">
     freeCodeCamp Responsive Web Design Certification is a comprehensive program focused on building the foundations of web development using HTML and CSS. It covers core concepts like semantic structure, layouts (Flexbox & Grid), accessibility, and responsive design, while reinforcing learning through real-world projects that adapt to different screen sizes.
   </p>
   <p>
     Course link:
-    <a href="https://www.freecodecamp.org/certification/elenepitskhelauri/responsive-web-design" target="_blank">
+    <a rel="noopener noreferrer" href="https://www.freecodecamp.org/certification/elenepitskhelauri/responsive-web-design" target="_blank">
       Responsive Web Developer
     </a>
   </p>
 </div>
 
+</div>
 </section>
 <section id="experience">
     <h2>Experience</h2>
@@ -1335,7 +1368,7 @@ where I can apply my skills and keep learning.
             rel="noopener noreferrer"
             class="experience-full-wrapper"
         >
-            <img
+            <img loading="lazy"
                 src="experience/laboratory.jpg"
                 alt="Computer laboratory at the University of Georgia"
                 class="experience-full"
@@ -1426,7 +1459,7 @@ where I can apply my skills and keep learning.
             rel="noopener noreferrer"
             class="experience-full-wrapper"
         >
-            <img
+            <img loading="lazy"
                 src="experience/unilab.jpg"
                 alt="Front-End Developemnt Certificate"
                 class="experience-full"
@@ -1522,6 +1555,7 @@ where I can apply my skills and keep learning.
 </section>
 <section id="languages">
     <h2>Languages</h2>
+<div class="languages-container">
 
     <div class="language-card">
     <h3>English</h3>
@@ -1548,6 +1582,7 @@ where I can apply my skills and keep learning.
     <p class="proficiency">Limited working proficiency</p>
 </div>
 
+</div>
 </section>
 
 
@@ -1569,7 +1604,7 @@ where I can apply my skills and keep learning.
   </p>
 
   <p>
-    <a href="https://www.linkedin.com/in/elene-pitskhelauri-a287792bb/" 
+    <a rel="noopener noreferrer" href="https://www.linkedin.com/in/elene-pitskhelauri-a287792bb/" 
        target="_blank" class="contact-link">
       <!-- LinkedIn Icon -->
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -1585,7 +1620,7 @@ where I can apply my skills and keep learning.
     </a>
   </p>
 <p>
-  <a href="https://github.com/elenepitskhelauri"
+  <a rel="noopener noreferrer" href="https://github.com/elenepitskhelauri"
      target="_blank" class="contact-link">
     <!-- GitHub Icon -->
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -1606,7 +1641,7 @@ where I can apply my skills and keep learning.
   </a>
 </p>
 <p>
-  <a href="https://www.instagram.com/elenapitskhelauri/"
+  <a rel="noopener noreferrer" href="https://www.instagram.com/elenapitskhelauri/"
      target="_blank" class="contact-link">
     <!-- Instagram Icon -->
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -1635,6 +1670,8 @@ where I can apply my skills and keep learning.
     <input
       type="text"
       name="name"
+      aria-label="Your name"
+      autocomplete="name"
       placeholder="Your name"
       required
     />
@@ -1642,12 +1679,15 @@ where I can apply my skills and keep learning.
     <input
       type="email"
       name="email"
+      aria-label="Your email"
+      autocomplete="email"
       placeholder="Your email"
       required
     />
 
     <textarea
       name="message"
+      aria-label="Your message"
       rows="6"
       placeholder="Write your message here..."
       required
@@ -1658,13 +1698,13 @@ where I can apply my skills and keep learning.
   </form>
 </div>
 
+  </main>
   <footer>
-    <img src="img/logo.png" class="footer-logo" alt="Elene logo">
+    <img src="golden-assets/logo.webp" class="footer-logo" alt="Elene logo">
     <p>© 2025 Elene Pitskhelauri — All Rights Reserved.</p>
   </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
+
 
 
 <!-- <div id="adminCounter" style="display:none; position:fixed; bottom:70px; right:20px; background:white; padding:12px; border-radius:10px;"></div>
@@ -1682,9 +1722,11 @@ where I can apply my skills and keep learning.
   style="display:none; position:fixed; bottom:70px; right:20px; background:white; padding:12px; border-radius:10px; z-index:99998;"
 ></div>
 
-<img id="owlLight" src="img/light.gif" alt="Light owl" class="theme-owl" />
-<img id="owlDark" src="img/dark.gif" alt="Dark owl" class="theme-owl" />
 
+
+</div>
 <script type="module" src="script.js"></script>
+<script type="module" src="motion.js"></script>
 </body>
 </html>
+

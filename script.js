@@ -2,42 +2,9 @@ const API_BASE_URL = "https://elenepitskhelauri.onrender.com";
 /* =========================================
    IMAGE PREVIEW FUNCTION
 ========================================= */
-function openImage(src) {
-  window.open(src, "_blank");
-}
-
-/* =========================================
-   VANTA BACKGROUND (THEME AWARE)
-========================================= */
-let vantaEffect = null;
-
-function applyVanta() {
-  if (typeof VANTA === "undefined") return;
-
-  if (vantaEffect) {
-    vantaEffect.destroy();
-  }
-
-  const isDark = document.body.classList.contains("dark-mode");
-
-  vantaEffect = VANTA.FOG({
-    el: "#bg",
-    mouseControls: true,
-    touchControls: true,
-    gyroControls: false,
-    mouseEase: 0.1,
-    mouseInfluence: 0.2,
-    highlightColor: isDark ? 0xb0b0b0 : 0xf2efe7,
-    midtoneColor: isDark ? 0x3eeb63 : 0xf2efe7,
-    lowlightColor: isDark ? 0x13a618 : 0xe6dfcf,
-    baseColor: isDark ? 0xe0e0e0 : 0xffe0b2,
-    blurFactor: isDark ? 0.6 : 0.7,
-    zoom: 1.0,
-    speed: isDark ? 5.0 : 2.5,
-    minHeight: 200,
-    minWidth: 200
-  });
-}
+window.openImage = function openImage(src) {
+  window.open(src, "_blank", "noopener,noreferrer");
+};
 
 /* =========================================
    MAIN SCRIPT
@@ -49,35 +16,19 @@ document.addEventListener("DOMContentLoaded", () => {
      THEME TOGGLE
   ========================= */
   const themeToggle = document.getElementById("themeToggle");
-  const themeIcon = document.getElementById("themeIcon");
   const themeText = document.getElementById("themeText");
-
-  if (themeToggle && themeIcon && themeText) {
-    const savedTheme = localStorage.getItem("theme");
-
-    if (savedTheme === "dark") {
-      document.body.classList.add("dark-mode");
-      themeIcon.src = "img/sun.png";
-      themeText.textContent = "Light Mode";
-    } else {
-      document.body.classList.remove("dark-mode");
-      themeIcon.src = "img/moon.png";
-      themeText.textContent = "Dark Mode";
-    }
-
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      const isDark = document.body.classList.contains("dark-mode");
-
-      themeIcon.src = isDark ? "img/sun.png" : "img/moon.png";
-      themeText.textContent = isDark ? "Light Mode" : "Dark Mode";
-
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-      applyVanta();
-    });
-  }
-
-  applyVanta();
+  const applyTheme = (isDark) => {
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    document.body.classList.toggle("dark-mode", isDark);
+    themeToggle?.setAttribute("aria-checked", String(isDark));
+    if (themeText) themeText.textContent = isDark ? "Disable dark mode" : "Enable dark mode";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#20141d" : "#fff4dc");
+    try { localStorage.setItem("theme", isDark ? "dark" : "light"); } catch (_) {}
+  };
+  applyTheme(document.documentElement.dataset.theme === "dark");
+  themeToggle?.addEventListener("click", () => {
+    applyTheme(!document.body.classList.contains("dark-mode"));
+  });
 
   /* =========================
      VISIT COUNTER (AUTO)
@@ -103,6 +54,13 @@ if (!sessionStorage.getItem("visited")) {
   const tabButtons = document.querySelectorAll(".tab-button");
   const tabContents = document.querySelectorAll(".skills-content");
 
+  const syncSkillTabs = () => {
+    tabButtons.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+      button.setAttribute("aria-controls", button.dataset.target);
+    });
+  };
+  syncSkillTabs();
   tabButtons.forEach((button) => {
     button.addEventListener("click", () => {
       tabButtons.forEach((b) => b.classList.remove("active"));
@@ -114,6 +72,7 @@ if (!sessionStorage.getItem("visited")) {
       if (target) {
         target.classList.add("active");
       }
+      syncSkillTabs();
     });
   });
 
@@ -121,48 +80,23 @@ if (!sessionStorage.getItem("visited")) {
      DROPDOWNS
   ========================= */
   document.querySelectorAll(".dropdown").forEach((item) => {
-    item.addEventListener("click", () => {
-      item.classList.toggle("open");
-
-      const submenu = item.querySelector(".sub-skill-list");
-      if (submenu) {
-        submenu.style.display =
-          submenu.style.display === "block" ? "none" : "block";
+    const submenu = item.querySelector(".sub-skill-list");
+    if (!submenu) return;
+    item.tabIndex = 0;
+    item.setAttribute("role", "button");
+    item.setAttribute("aria-expanded", "false");
+    const toggle = () => {
+      const isOpen = item.classList.toggle("open");
+      submenu.style.display = isOpen ? "block" : "none";
+      item.setAttribute("aria-expanded", String(isOpen));
+    };
+    item.addEventListener("click", toggle);
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault(); toggle();
       }
     });
   });
-
-  /* =========================
-     FLOATING BRANCHES
-  ========================= */
-  const branches = document.querySelectorAll(".floating-branch");
-  let scrollOffset = 0;
-
-  window.addEventListener("scroll", () => {
-    scrollOffset = window.scrollY * 0.05;
-  });
-
-  function animateBranches() {
-    const time = Date.now() * 0.001;
-
-    branches.forEach((branch, i) => {
-      if (!document.body.classList.contains("dark-mode")) {
-        branch.style.transform = "translate(0, 0) rotate(0deg)";
-        return;
-      }
-
-      const swayX = Math.sin(time * 1.2 + i) * 12;
-      const swayY = Math.cos(time * 1.0 + i * 0.8) * 8;
-      const rotate = Math.sin(time * 0.8 + i) * 3;
-
-      branch.style.transform =
-        `translate(${swayX}px, ${swayY + scrollOffset}px) rotate(${rotate}deg)`;
-    });
-
-    requestAnimationFrame(animateBranches);
-  }
-
-  animateBranches();
 
   /* =========================
      PRO SEARCH
@@ -177,6 +111,7 @@ if (!sessionStorage.getItem("visited")) {
 
   const sectionAliases = [
     { label: "Home", keywords: ["home", "top", "main"], target: "home", type: "section" },
+    { label: "Selected work", keywords: ["ambavi", "emporbridge", "selected work"], target: "selected-work", type: "section" },
     { label: "About", keywords: ["about", "about me", "intro", "introduction"], target: "about", type: "section" },
     { label: "Skills", keywords: ["skills", "programming", "development", "python", "javascript", "html", "css", "c++", "robotics", "quantum", "ai", "ml", "full stack", "full-stack", "secops", "devops", "prompt engineering"], target: "skills", type: "section" },
     { label: "Projects", keywords: ["projects", "project", "github", "smartpitskhela", "about me script", "robot"], target: "projects", type: "section" },
@@ -236,9 +171,19 @@ if (!sessionStorage.getItem("visited")) {
 
       found = true;
       const span = document.createElement("span");
-      span.innerHTML = node.nodeValue.replace(regex, '<mark class="search-mark">$1</mark>');
-      const marks = span.querySelectorAll("mark.search-mark");
-      lastMarkedElements.push(...marks);
+      const value = node.nodeValue;
+      regex.lastIndex = 0;
+      let last = 0;
+      for (const match of value.matchAll(regex)) {
+        span.append(document.createTextNode(value.slice(last, match.index)));
+        const mark = document.createElement("mark");
+        mark.className = "search-mark";
+        mark.textContent = match[0];
+        span.append(mark);
+        lastMarkedElements.push(mark);
+        last = match.index + match[0].length;
+      }
+      span.append(document.createTextNode(value.slice(last)));
       node.parentNode.replaceChild(span, node);
     });
 
@@ -293,6 +238,7 @@ if (!sessionStorage.getItem("visited")) {
 
     if (targetContent) targetContent.classList.add("active");
     if (targetButton) targetButton.classList.add("active");
+    syncSkillTabs();
   }
 
   function scrollToTarget(targetId, query = "") {
@@ -307,7 +253,7 @@ if (!sessionStorage.getItem("visited")) {
     }
 
     target.scrollIntoView({
-      behavior: "smooth",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start"
     });
 
@@ -397,9 +343,9 @@ if (!sessionStorage.getItem("visited")) {
       }
 
       li.addEventListener("click", () => {
-        siteSearch.value = item.label;
+        const query = siteSearch.value;
         hideSuggestions();
-        scrollToTarget(item.target, siteSearch.value);
+        scrollToTarget(item.target, query);
       });
 
       searchSuggestions.appendChild(li);
@@ -486,9 +432,9 @@ if (!sessionStorage.getItem("visited")) {
 
         if (filteredResults.length && currentSuggestionIndex >= 0) {
           const selected = filteredResults[currentSuggestionIndex];
-          siteSearch.value = selected.label;
+          const query = siteSearch.value;
           hideSuggestions();
-          scrollToTarget(selected.target, siteSearch.value);
+          scrollToTarget(selected.target, query);
         } else {
           runSearch();
         }
@@ -591,46 +537,24 @@ window.handleAdminClick = function handleAdminClick() {
   showAdminPanel(input);
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  const savedAdminKey = sessionStorage.getItem("adminKey");
-  if (savedAdminKey) {
-    showAdminPanel(savedAdminKey);
-  }
-});
-  /* =========================
-     OWLS (LIGHT + DARK)
-  ========================= */
-  const owlLight = document.getElementById("owlLight");
-  const owlDark = document.getElementById("owlDark");
-
-  function handleOwls() {
-    if (!owlLight || !owlDark) return;
-
-    const isDark = document.body.classList.contains("dark-mode");
-
-    owlLight.classList.remove("show");
-    owlDark.classList.remove("show");
-
-    if (isDark) {
-      owlDark.classList.add("show");
-    } else {
-      owlLight.classList.add("show");
-    }
-  }
-
-  handleOwls();
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      setTimeout(handleOwls, 50);
-    });
-  }
+const savedAdminKey = sessionStorage.getItem("adminKey");
+if (savedAdminKey) showAdminPanel(savedAdminKey);
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
 
 if (menuToggle && navMenu) {
-  menuToggle.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
+  const setMenu = (open) => {
+    navMenu.classList.toggle("active", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  };
+  menuToggle.addEventListener("click", () => setMenu(!navMenu.classList.contains("active")));
+  navMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setMenu(false);
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".site-bar")) setMenu(false);
   });
 }
 });
