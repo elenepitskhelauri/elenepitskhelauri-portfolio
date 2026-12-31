@@ -1,4 +1,3 @@
-const API_BASE_URL = "https://elenepitskhelauri.onrender.com";
 /* =========================================
    IMAGE PREVIEW FUNCTION
 ========================================= */
@@ -29,24 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
   themeToggle?.addEventListener("click", () => {
     applyTheme(!document.body.classList.contains("dark-mode"));
   });
-
-  /* =========================
-     VISIT COUNTER (AUTO)
-  ========================= */
-if (!sessionStorage.getItem("visited")) {
-  fetch(`${API_BASE_URL}/api/visit`)
-    .then((res) => {
-      if (!res.ok) throw new Error("Visit API failed");
-      return res.json();
-    })
-    .then((data) => {
-      console.log("Visit counted:", data.visits);
-      sessionStorage.setItem("visited", "true");
-    })
-    .catch((error) => {
-      console.log("Visit counter unavailable", error);
-    });
-}
 
   /* =========================
      SKILLS TABS
@@ -494,51 +475,6 @@ if (!sessionStorage.getItem("visited")) {
   //   });
   // }
 
-/* ========================= 
-ADMIN PANEL 
-========================= */
-function showAdminPanel(adminKey) {
-  const adminBox = document.getElementById("adminCounter");
-  if (!adminBox) return;
-
-  adminBox.style.display = "block";
-  adminBox.innerHTML = "Loading...";
-
-  fetch(`${API_BASE_URL}/api/admin/visits?key=${encodeURIComponent(adminKey)}`)
-    .then((res) => {
-      if (!res.ok) {
-        throw new Error("Unauthorized or server error");
-      }
-      return res.json();
-    })
-    .then((data) => {
-      adminBox.innerHTML = `
-        👀 Visitors: <strong>${data.visits}</strong><br>
-        <button id="logoutBtn">Logout</button>
-      `;
-
-      document.getElementById("logoutBtn")?.addEventListener("click", () => {
-        sessionStorage.removeItem("adminKey");
-        adminBox.style.display = "none";
-        location.reload();
-      });
-    })
-    .catch(() => {
-      adminBox.innerHTML = "❌ Wrong key or cannot connect to server";
-      sessionStorage.removeItem("adminKey");
-    });
-}
-
-window.handleAdminClick = function handleAdminClick() {
-  const input = prompt("Enter admin key:");
-  if (!input) return;
-
-  sessionStorage.setItem("adminKey", input);
-  showAdminPanel(input);
-};
-
-const savedAdminKey = sessionStorage.getItem("adminKey");
-if (savedAdminKey) showAdminPanel(savedAdminKey);
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
 
